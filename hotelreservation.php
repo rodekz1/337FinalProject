@@ -30,9 +30,9 @@
         <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
           <li class="nav-item"><a class="nav-link" href="dummy.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="dummy.html">Hotels</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="dummy.html">Reservations</a></li>
-          <li class="nav-item"><a class="nav-link" href="reservation.html">Activities</a></li>
-          <li class="nav-item"><a class="nav-link" href="dummy.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotelreservation.php">Reservations</a></li>
+          <li class="nav-item"><a class="nav-link" href="activities.html">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
         </ul>
       </div>
 
