@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velmont Hotels - Activities</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --velmont-green: #6E8658;
+      --velmont-blue: #73A1B2;
+      --velmont-grey: #D0D5CE;
+      --velmont-black: #000000;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--velmont-black);
+      background-color: var(--velmont-grey);
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Green Top Navigation Header */
+    header {
+      background-color: var(--velmont-green);
+      border-bottom: 2px solid var(--velmont-black);
+      padding: 15px 30px;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo-box {
+      width: 90px;
+      height: 90px;
+      border: 2px solid var(--velmont-black);
+      background-color: #ffffff;
+      color: var(--velmont-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background-color: #ffffff;
+      color: var(--velmont-black);
+      border: 1.5px solid var(--velmont-black);
+      padding: 8px 22px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 3px;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background-color: var(--velmont-grey);
+      color: var(--velmont-black);
+    }
+
+    .nav-btn.active {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hamburger-btn {
+      background: transparent;
+      border: none;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--velmont-black);
+      cursor: pointer;
+      padding: 0 8px;
+    }
+
+    /* Grey Middle Section */
+    main {
+      background-color: var(--velmont-grey);
+      flex: 1;
+      padding: 35px 40px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--velmont-black);
+      margin-bottom: 20px;
+    }
+
+    .filter-container {
+      margin-bottom: 30px;
+      max-width: 400px;
+    }
+
+    .activity-card {
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .activity-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .activity-title-wrapper {
+      margin: 14px 0 12px;
+    }
+
+    .activity-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--velmont-black);
+      margin: 0;
+    }
+
+    .activity-details {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--velmont-black);
+      flex-grow: 1;
+    }
+
+    .activity-meta {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .activity-link-wrapper {
+      text-align: right;
+      margin-top: auto;
+    }
+
+    .activity-link {
+      color: var(--velmont-black);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .activity-link:hover {
+      opacity: 0.75;
+    }
+
+    .city-section {
+      display: none;
+    }
+
+    .city-section.active-section {
+      display: block;
+    }
+
+    /* Blue Bottom Footer */
+    footer {
+      background-color: var(--velmont-blue);
+      color: var(--velmont-black);
+      border-top: 2px solid var(--velmont-black);
+      padding: 20px 30px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Section (Green #6E8658) -->
+  <header>
+    <div class="header-container container-fluid">
+      <a href="index.html" class="logo-box">Velmont<br />Hotels</a>
+      <nav class="nav-buttons" aria-label="Main Navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="hotels.html" class="nav-btn">Hotels</a>
+        <a href="reservations.html" class="nav-btn">Reservations</a>
+        <a href="activities.html" class="nav-btn active">Activities</a>
+        <a href="gallery.html" class="nav-btn">Gallery</a>
+        <button class="hamburger-btn" type="button" aria-label="Menu">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Middle Section (Grey #D0D5CE) -->
+  <main>
+    <div class="container-fluid">
+      <h1 class="page-title">Things To Do Around Our Destinations</h1>
+
+      <!-- City Selection Dropdown Menu -->
+      <div class="filter-container">
+        <label for="citySelect" class="form-label fw-bold">Select Destination / City:</label>
+        <select id="citySelect" class="form-select border-dark" onchange="filterActivities()">
+          <option value="philadelphia">Philadelphia</option>
+          <option value="vermont">Burlington</option>
+          <option value="sandiego">San Diego</option>
+        </select>
+      </div>
+
+      <!-- PHILADELPHIA ACTIVITIES (activitypic1 to activitypic6) -->
+      <div id="philadelphia" class="city-section active-section">
+        <h2 class="h4 mb-4 fw-bold">Philadelphia Activities</h2>
+        <div class="row g-4">
+          <!-- Activity 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic1.jpg" alt="Liberty Bell Center" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Revolution and the Founders: History Tour of Philadelphia</h3></div>
+              <div class="activity-details">
+                <p>Revolution and the Founders: History Tour of Philadelphia is a historian-led walking tour through Philadelphia's historic district on the American Revolution and the Founding Fathers.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> 2 hours</li>
+                  <li><strong>Price:</strong> $29.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/A-Bourdain-RAW-Philly-Culture-Walking-Tour/d906-6263P7" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic2.jpg" alt="Independence Hall" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Historic Sites of Philadelphia Self-Guided Walking Audio Tour</h3></div>
+              <div class="activity-details">
+                <p>Smartphone-navigated audio tour that allows visitors to explore Philadelphia's historic American Revolutionary War sites at their own pace using automated GPS technology.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour to 1 hour 30 mins</li>
+                  <li><strong>Price:</strong> $9.49 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/Rebels-of-the-Revolution-Old-town-Philly-Solo-GPS-APP-Self-Guided-Walking-Tour/d906-222222P37" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic3.jpg" alt="Old City Hall" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">True Crime Philadelphia and History Tour</h3></div>
+              <div class="activity-details">
+                <p>Guided walking tour blending local true-crime history with traditional sightseeing around Elfreth's Alley, Betsy Ross House, and Christ Church Burial Ground.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> 2 hours 30 minutes</li>
+                  <li><strong>Price:</strong> $44 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/Serial-Killers-and-Cemetery-Tour/d906-6263P15" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 4 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic4.jpg" alt="City Hall Architecture" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Philly Urban History and Architecture Tour</h3></div>
+              <div class="activity-details">
+                <p>Guided walking experience led by a local urban planner exploring Philadelphia's growth, layout, and architectural evolution from 1683 to the modern era.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 2 hours 30 minutes</li>
+                  <li><strong>Price:</strong> $27.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/Philly-Urban-History-and-Architecture-Tour/d906-5701426P1" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 5 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic5.jpg" alt="Museum of the American Revolution" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Museum of the American Revolution Admission Ticket with Audio Guided Option</h3></div>
+              <div class="activity-details">
+                <p>Explore immersive galleries, theater experiences, and 500+ genuine historical artifacts surrounding the birth of the United States.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 3 to 4 hours</li>
+                  <li><strong>Price:</strong> $27.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/Museum-of-the-American-Revolution-Admission/d906-35556P1" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 6 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic6.jpg" alt="Big Bus Philadelphia" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Philadelphia Hop-On Hop-Off Sightseeing Tour by Open-top Bus</h3></div>
+              <div class="activity-details">
+                <p>Flexible open-top double-decker bus sightseeing experience allowing travelers to explore major local landmarks and cultural attractions at their own pace.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour 30 minutes</li>
+                  <li><strong>Price:</strong> $54 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Philadelphia/Philadelphia-Hop-On-Hop-Off-City-Tour/d906-5096PHIHOHO" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- BURLINGTON ACTIVITIES (activitypic7 to activitypic12) -->
+      <div id="vermont" class="city-section">
+        <h2 class="h4 mb-4 fw-bold">Burlington Activities</h2>
+        <div class="row g-4">
+          <!-- Activity 7 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic7.jpg" alt="Burlington Ghosts Tour" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Burlington's Famous Ghosts Smartphone Guided Walking Tour</h3></div>
+              <div class="activity-details">
+                <p>Smartphone-navigated walking tour taking participants through downtown Burlington to explore dark history and haunted landmarks at their own pace via an app.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour to 1 hour 15 mins</li>
+                  <li><strong>Price:</strong> $9.75 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/Burlingtons-Famous-Ghosts-Smartphone-Guided-Walking-Tour/d23484-222222P106" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 8 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic8.jpg" alt="Narrated Burlington Trolley Tour" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">1 Hour Narrated Burlington Trolley Tour</h3></div>
+              <div class="activity-details">
+                <p>A guided sightseeing experience aboard a trolley car introducing visitors to the history and development of Burlington while highlighting notable buildings and scenic views.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour</li>
+                  <li><strong>Price:</strong> $37.10 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/Private-1-Hour-Burlington-Trolley-Tour/d23484-5629925P9" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 9 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic9.jpg" alt="Burlington Brewery Tour" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Burlington Signature Guided Brewery Tour</h3></div>
+              <div class="activity-details">
+                <p>Small-group tasting excursion providing round-trip transportation to several local craft breweries around Burlington to sample beers and learn local brewing culture.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 3 hours 30 minutes</li>
+                  <li><strong>Price:</strong> $105.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/Burlington-Brewery-Tour/d23484-36464P1" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 10 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic10.jpg" alt="Lake Champlain Boat Cruise" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Public Sunset Picnic Boat Cruise on Lake Champlain</h3></div>
+              <div class="activity-details">
+                <p>A relaxing cruise on Lake Champlain where passengers can bring their own picnic food and drinks while taking in panoramic sunset views of surrounding mountains.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 2 hours</li>
+                  <li><strong>Price:</strong> $95.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/Public-Sunset-Picnic-Boat-Cruise-on-Lake-Champlain/d23484-147506P11" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 11 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic11.jpg" alt="Burlington Scavenger Hunt" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Burlington Bash Scavenger Hunt</h3></div>
+              <div class="activity-details">
+                <p>App-driven, interactive scavenger hunt experience where participants explore Burlington by solving clues, tracking down hidden gems, and setting their own pace.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 2 hours</li>
+                  <li><strong>Price:</strong> $29.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/Burlington-Blitz-VT-Scavenger-Hunt/d23484-200006P358" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 12 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic12.jpg" alt="Chocolate Tasting" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">The Ultimate Chocolate Tasting</h3></div>
+              <div class="activity-details">
+                <p>A sweet and indulgent culinary experience in Burlington dedicated to discovering and sampling gourmet chocolates and artisanal confections.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour</li>
+                  <li><strong>Price:</strong> $16.00 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/Burlington/The-Ultimate-Chocolate-Tasting/d23484-5590129P1" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAN DIEGO ACTIVITIES (activitypic13 to activitypic18) -->
+      <div id="sandiego" class="city-section">
+        <h2 class="h4 mb-4 fw-bold">San Diego Activities</h2>
+        <div class="row g-4">
+          <!-- Activity 13 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic13.jpg" alt="Whale Watching Cruise" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">San Diego Whale/Dolphin Watching Cruise Aboard Luxury Vessel</h3></div>
+              <div class="activity-details">
+                <p>Guided marine excursion aboard a state-of-the-art luxury vessel equipped with anti-rolling stabilizers to spot local marine life, whale species, and pods of dolphins.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 3 hours 30 minutes</li>
+                  <li><strong>Price:</strong> $76 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/Wild-Pacific-Whale-Watch-Year-Round-Whale-and-Dolphin-Tours/d736-5586028P1" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 14 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic14.jpg" alt="San Diego Seal Tour" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">San Diego Shore Excursion: San Diego Seal Tour</h3></div>
+              <div class="activity-details">
+                <p>Fully narrated sightseeing adventure exploring the city via a Coast Guard-approved amphibious vehicle capable of traveling on both land and water.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> 1 hour 45 minutes</li>
+                  <li><strong>Price:</strong> $55.59 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/San-Diego-Shore-Excursion-San-Diego-Seal-Tour/d736-5046PRTSANSEA" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 15 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic15.jpg" alt="USS Midway Museum" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">USS Midway Museum Admission</h3></div>
+              <div class="activity-details">
+                <p>Skip-the-ticket-line admission for a self-guided tour of the massive aircraft carrier museum with multi-language audio guide and restored aircraft exhibits.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 2 to 5 hours</li>
+                  <li><strong>Price:</strong> $41 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/USS-Midway-Museum/d736-5160USS" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 16 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic16.jpg" alt="San Diego Sunset Cruise" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">San Diego Sunset Cruise from Mission Bay</h3></div>
+              <div class="activity-details">
+                <p>Relaxing sunset cruise departing from Mission Bay offering golden-hour views of the Pacific horizon, SeaWorld, Ocean Beach Pier, and an onboard open bar.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour 15 minutes</li>
+                  <li><strong>Price:</strong> $47 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/Sunset-Cruise/d736-40808P4" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 17 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic17.jpg" alt="San Diego City Lights Tour" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">San Diego City Lights Night Tour</h3></div>
+              <div class="activity-details">
+                <p>Guided trolley and bus excursion viewing San Diego's most famous landmarks illuminated after dark, featuring the Gaslamp Quarter, Balboa Park, and Coronado Bridge.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour 30 minutes</li>
+                  <li><strong>Price:</strong> $49 per person</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/San-Diego-City-Lights-Night-Tour/d736-5046SDNIGHT" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+          <!-- Activity 18 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="activity-card">
+              <img src="activitypic18.jpg" alt="Glow Nighttime Pedal Boat" class="activity-img" />
+              <div class="activity-title-wrapper"><h3 class="activity-title">Glow Nighttime Pedal Boat Rental in San Diego Bay</h3></div>
+              <div class="activity-details">
+                <p>Rent an illuminated, easy-to-pedal water cycle boat for up to three adults to enjoy romantic views of the glowing city skyline and glittering bay lights after dark.</p>
+                <ul class="activity-meta">
+                  <li><strong>Duration:</strong> About 1 hour</li>
+                  <li><strong>Price:</strong> $99 for a group of 3</li>
+                </ul>
+              </div>
+              <div class="activity-link-wrapper"><a href="https://www.viator.com/tours/San-Diego/Water-Cycle-Boat-Rental-Explore-San-Diego/d736-67713P7" target="_blank" rel="noopener noreferrer" class="activity-link">Book / More Info</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Section (Blue #73A1B2) -->
+  <footer>
+    <p class="mb-0">© 2026 Velmont Hotels — All Destinations</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle & Filtering Logic Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function filterActivities() {
+      const selectedCity = document.getElementById('citySelect').value;
+      const sections = document.querySelectorAll('.city-section');
+      
+      sections.forEach(section => {
+        section.classList.remove('active-section');
+        if (section.id === selectedCity) {
+          section.classList.add('active-section');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
