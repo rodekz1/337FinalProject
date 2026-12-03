@@ -29,10 +29,68 @@
       <div class="collapse navbar-collapse" id="resortNavigation">
         <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
           <li class="nav-item"><a class="nav-link" href="dummy.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="dummy.html">Hotels</a></li>
+          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle"
+                 href="#"
+                 id="hotelsDropdown"
+                 role="button"
+                 data-bs-toggle="dropdown"
+                 aria-expanded="false">
+                Hotels
+              </a>
+
+              <ul class="dropdown-menu"
+                  aria-labelledby="hotelsDropdown">
+
+                <li>
+                  <a class="dropdown-item" href="philadelphia.html">
+                    Velmont Philadelphia
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="burlington.html">
+                    Velmont Burlington
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="sandiego.html">
+                    Velmont San Diego
+                  </a>
+                </li>
+
+              </ul>
+            </li>
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotelreservation.php">Reservations</a></li>
           <li class="nav-item"><a class="nav-link" href="activities.html">Activities</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle"
+                 href="#"
+                 id="galleryDropdown"
+                 role="button"
+                 data-bs-toggle="dropdown"
+                 aria-expanded="false">
+                Gallery
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end"
+                  aria-labelledby="galleryDropdown">
+
+                <li>
+                  <a class="dropdown-item" href="gallery.html">
+                    Common Areas
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="rooms.html">
+                    Guest Rooms
+                  </a>
+                </li>
+
+              </ul>
+            </li>
         </ul>
       </div>
 
@@ -52,15 +110,33 @@
             <input id="name" name="name" type="text" required autofocus>
           </div>
 
-          <div class="form-row">
-            <label for="hotel">Hotel:</label>
-            <select id="hotel" name="hotel" required>
-              <option value="">Choose Hotel</option>
-              <option value="Vermont">Velmont Burlington</option>
-              <option value="Pennsylvania">Velmont Philadelphia</option>
-              <option value="California">Velmont San Diego</option>
-            </select>
-          </div>
+            <?php
+            $selectedHotel = $_GET['hotel'] ?? '';
+            ?>
+
+            <div class="form-row">
+              <label for="hotel">Hotel:</label>
+              <select id="hotel" name="hotel" required>
+
+                <option value="">Choose Hotel</option>
+
+                <option value="Vermont"
+                  <?php if ($selectedHotel === "Vermont") echo "selected"; ?>>
+                  Velmont Burlington
+                </option>
+
+                <option value="Pennsylvania"
+                  <?php if ($selectedHotel === "Pennsylvania") echo "selected"; ?>>
+                  Velmont Philadelphia
+                </option>
+
+                <option value="California"
+                  <?php if ($selectedHotel === "California") echo "selected"; ?>>
+                  Velmont San Diego
+                </option>
+
+              </select>
+            </div>
 
           <div class="form-row">
             <label for="address">Address:</label>
@@ -182,6 +258,11 @@
               <option value="AMEX">AMEX</option>
               <option value="Discover">Discover</option>
             </select>
+          </div>
+
+          <div class="form-row">
+            <label for="name_on_card">Name On Card:</label>
+            <input id="name_on_card" name="name_on_card" type="text" required autofocus>
           </div>
 
           <div class="form-row">

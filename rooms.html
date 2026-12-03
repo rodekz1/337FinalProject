@@ -1,278 +1,90 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velmont Hotels - Rooms</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <style>
-    :root {
-      --velmont-green: #6E8658;
-      --velmont-blue: #73A1B2;
-      --velmont-grey: #D0D5CE;
-      --velmont-black: #000000;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      color: var(--velmont-black);
-      background-color: var(--velmont-grey);
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* Green Top Navigation Header */
-    header {
-      background-color: var(--velmont-green);
-      border-bottom: 2px solid var(--velmont-black);
-      padding: 15px 30px;
-    }
-
-    .header-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo-box {
-      width: 90px;
-      height: 90px;
-      border: 2px solid var(--velmont-black);
-      background-color: #ffffff;
-      color: var(--velmont-black);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      text-align: center;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .nav-buttons {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background-color: #ffffff;
-      color: var(--velmont-black);
-      border: 1.5px solid var(--velmont-black);
-      padding: 8px 22px;
-      text-decoration: none;
-      font-weight: 600;
-      border-radius: 3px;
-      transition: background-color 0.2s ease;
-    }
-
-    .nav-btn:hover, .nav-btn.active {
-      background-color: var(--velmont-grey);
-      color: var(--velmont-black);
-    }
-
-    .nav-btn.active {
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .hamburger-btn {
-      background: transparent;
-      border: none;
-      font-size: 2rem;
-      line-height: 1;
-      color: var(--velmont-black);
-      cursor: pointer;
-      padding: 0 8px;
-    }
-
-    /* Grey Middle Section */
-    main {
-      background-color: var(--velmont-grey);
-      flex: 1;
-      padding: 35px 40px;
-    }
-
-    .page-title {
-      font-size: 1.8rem;
-      font-weight: bold;
-      color: var(--velmont-black);
-      margin-bottom: 20px;
-    }
-
-    .filter-container {
-      margin-bottom: 30px;
-      max-width: 400px;
-    }
-
-    .activity-card {
-      background-color: transparent;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .activity-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .activity-title-wrapper {
-      margin: 14px 0 12px;
-    }
-
-    .activity-title {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: var(--velmont-black);
-      margin: 0;
-    }
-
-    .activity-details {
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--velmont-black);
-      flex-grow: 1;
-    }
-
-    .activity-meta {
-      list-style: none;
-      padding-left: 0;
-      margin-top: 8px;
-      margin-bottom: 10px;
-    }
-
-    .activity-link-wrapper {
-      text-align: right;
-      margin-top: auto;
-    }
-
-    .activity-link {
-      color: var(--velmont-black);
-      font-weight: bold;
-      text-decoration: underline;
-    }
-
-    .activity-link:hover {
-      opacity: 0.75;
-    }
-
-    .city-section {
-      display: none;
-    }
-
-    .city-section.active-section {
-      display: block;
-    }
-
-    /* Blue Bottom Footer */
-    footer {
-      background-color: var(--velmont-blue);
-      color: var(--velmont-black);
-      border-top: 2px solid var(--velmont-black);
-      padding: 20px 30px;
-      text-align: center;
-      font-weight: 600;
-    }
-    .room-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 634 / 248;
-  object-fit: cover;
-}
-
-.room-photo-placeholder {
-  display: grid;
-  place-items: center;
-  background-color: #fff;
-  border: 1px solid #000;
-  text-align: center;
-}
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Velmont Resorts | Guest Rooms</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="styles.css?v=2" rel="stylesheet"/>
+<style>
+    .gallery-photo, .room-photo { display: block; width: 100%; object-fit: cover; border-radius: 8px; }
+    .gallery-photo { aspect-ratio: 396 / 248; }
+    .room-photo { aspect-ratio: 396 / 248; }
+    .page-content h2.room-heading { font-size: 1.25rem; margin: 1rem 0 .5rem; }
   </style>
 </head>
 <body>
-
-  <!-- Top Section (Green #6E8658) -->
-  <header>
-    <div class="header-container container-fluid">
-      <a href="index.html" class="logo-box">Velmont<br />Hotels</a>
-      <nav class="nav-buttons" aria-label="Main Navigation">
-        <a href="index.html" class="nav-btn">Home</a>
-        <a href="hotels.html" class="nav-btn">Hotels</a>
-        <a href="hotelreservation.php" class="nav-btn">Reservations</a>
-        <a href="activities.html" class="nav-btn active">Activities</a>
-        <a href="gallery.html" class="nav-btn">Gallery</a>
-        <button class="hamburger-btn" type="button" aria-label="Menu">☰</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Middle Section (Grey #D0D5CE) -->
- <main>
-  <div class="container">
-    <h1 class="page-title">Velmont Hotels Rooms</h1>
-    <p><a href="gallery.html">View Common Areas</a></p>
-
-    <div class="row g-5 justify-content-center">
-      <article class="col-12 col-md-6 d-flex flex-column">
-        <img class="room-photo"
-             src="images/phillyroom.webp"
-             alt="Guest room at Velmont Philadelphia">
-        <h2 class="h5 text-center mt-3">Velmont Philadelphia</h2>
-        <p>Guest room at our Philadelphia location.</p>
-        <a class="btn btn-dark align-self-end mt-auto"
-           href="hotelreservation.php">Reserve This Room</a>
-      </article>
-
-      <article class="col-12 col-md-6 d-flex flex-column">
-        <img class="room-photo"
-             src="images/caliroom.webp"
-             alt="Guest room at Velmont California">
-        <h2 class="h5 text-center mt-3">Velmont California</h2>
-        <p>Guest room at our California location.</p>
-        <a class="btn btn-dark align-self-end mt-auto"
-           href="hotelreservation.php">Reserve This Room</a>
-      </article>
-
-      <article class="col-12 col-md-6 d-flex flex-column">
-        <img class="room-photo"
-             src="images/vermontroom.jpg"
-             alt="Guest room at Velmont Burlington">
-        <h2 class="h5 text-center mt-3">Velmont </h2>
-        <p>Guest room at our Vermont location.</p>
-        <a class="btn btn-dark align-self-end mt-auto"
-           href="hotelreservation.php">Reserve This Room</a>
-      </article>
-    </div>
-  </div>
+<div class="site-shell">
+<nav aria-label="Main navigation" class="navbar navbar-expand-sm resort-navbar">
+<div class="container-fluid">
+<a class="navbar-brand" href="index.php">
+<img alt="Velmont Resort Logo" class="resort-logo" src="images/logo.png"/>
+<span class="resort-title">Velmont Resorts</span>
+</a>
+<button aria-controls="resortNavigation" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#resortNavigation" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="resortNavigation">
+<ul class="navbar-nav ms-auto mb-2 mb-sm-0">
+<li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" id="hotelsDropdown" role="button">Hotels</a>
+<ul aria-labelledby="hotelsDropdown" class="dropdown-menu">
+<li><a aria-current="page" class="dropdown-item active" href="philadelphia.html">Velmont Philadelphia</a></li>
+<li><a class="dropdown-item" href="burlington.html">Velmont Burlington</a></li>
+<li><a class="dropdown-item" href="sandiego.html">Velmont San Diego</a></li>
+</ul>
+</li>
+<li class="nav-item"><a class="nav-link" href="hotelreservation.php">Reservations</a></li>
+<li class="nav-item"><a class="nav-link" href="activities.html">Activities</a></li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" id="galleryDropdown" role="button">Gallery</a>
+<ul aria-labelledby="galleryDropdown" class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="gallery.html">Common Areas</a></li>
+<li><a aria-current="page" class="dropdown-item active" href="rooms.html">Guest Rooms</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<main class="container-fluid page-content">
+<div class="container-fluid">
+<h2>Guest Rooms at Velmont Resorts</h2>
+<div class="filter-container mb-4" style="max-width: 400px;">
+<label class="form-label fw-bold" for="hotelSelect">Select Hotel:</label>
+<select class="form-select border-dark" id="hotelSelect">
+<option value="Philadelphia">Velmont Philadelphia</option>
+<option value="Burlington">Velmont Burlington</option>
+<option value="San Diego">Velmont San Diego</option>
+</select>
+</div>
+<p>
+  <a href="gallery.html" class="btn btn-primary">
+    View Common Areas
+  </a>
+</p><h3 class="h4 mb-3" id="hotelHeading">Velmont Philadelphia</h3><section class="row g-4 text-center" data-hotel="Philadelphia"><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="King Room at Velmont Philadelphia" class="room-photo" loading="lazy" src="images/phillyroom.jpg"/><h4 class="h6 mt-2">King Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Queen Room at Velmont Philadelphia" class="room-photo" loading="lazy" src="images/phillyroom2.jpg"/><h4 class="h6 mt-2">Queen Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Suite at Velmont Philadelphia" class="room-photo" loading="lazy" src="images/phillyroom3.jpg"/><h4 class="h6 mt-2">Suite</h4></article></section><section class="row g-4 text-center d-none" data-hotel="Burlington"><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="King Room at Velmont Burlington" class="room-photo" loading="lazy" src="images/vermontroom.jpg"/><h4 class="h6 mt-2">King Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Queen Room at Velmont Burlington" class="room-photo" loading="lazy" src="images/vermontroom2.jpg"/><h4 class="h6 mt-2">Queen Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Suite at Velmont Burlington" class="room-photo" loading="lazy" src="images/vermontroom3.jpg"/><h4 class="h6 mt-2">Suite</h4></article></section><section class="row g-4 text-center d-none" data-hotel="San Diego"><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="King Room at Velmont San Diego" class="room-photo" loading="lazy" src="images/caliroom.jpg"/><h4 class="h6 mt-2">King Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Queen Room at Velmont San Diego" class="room-photo" loading="lazy" src="images/caliroom2.jpg"/><h4 class="h6 mt-2">Queen Room</h4></article><article class="col-12 col-md-4 mb-0 d-flex flex-column"><img alt="Suite at Velmont San Diego" class="room-photo" loading="lazy" src="images/caliroom3.jpg"/><h4 class="h6 mt-2">Suite</h4></article></section></div>
 </main>
+<footer class="site-footer">
+    Copyright © 2026 Velmont Resorts<br/>
+    email:
+    <a href="mailto:velmont.resorts@gmail.com">
+      velmont.resorts@gmail.com
+    </a>
+</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Bottom Section (Blue #73A1B2) -->
-  <footer>
-    <p class="mb-0">© 2026 Velmont Hotels — All Destinations</p>
-  </footer>
-
-  <!-- Bootstrap 5 JS Bundle & Filtering Logic Script -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    function filterActivities() {
-      const selectedCity = document.getElementById('citySelect').value;
-      const sections = document.querySelectorAll('.city-section');
-      
-      sections.forEach(section => {
-        section.classList.remove('active-section');
-        if (section.id === selectedCity) {
-          section.classList.add('active-section');
-        }
-      });
-    }
-  </script>
-</body>
+<script>
+const hotelSelect = document.getElementById("hotelSelect");
+function filterHotel() {
+  document.getElementById("hotelHeading").textContent = "Velmont " + hotelSelect.value;
+  document.querySelectorAll("[data-hotel]").forEach(section => {
+    section.classList.toggle("d-none", section.dataset.hotel !== hotelSelect.value);
+  });
+}
+hotelSelect.addEventListener("change", filterHotel);
+filterHotel();
+</script></body>
 </html>
